@@ -27,12 +27,16 @@ public class Checkout {
      */
     public Boolean addNewAddress(String addresString) {
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             /*
              * Click on the "Add new address" button, enter the addressString in the address
              * text box and click on the "ADD" button to save the address
              */
-            return false;
+            //Thread.sleep(3000);
+            driver.findElement(By.id("add-new-btn")).click();
+            driver.findElement(By.xpath("//textarea[contains(@placeholder,'Enter your complete address')]")).sendKeys(addresString);
+            driver.findElement(By.xpath("//button[contains(text(),'Add')]")).click();
+            return true;
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
             return false;
@@ -45,11 +49,18 @@ public class Checkout {
      */
     public Boolean selectAddress(String addressToSelect) {
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             /*
              * Iterate through all the address boxes to find the address box with matching
              * text, addressToSelect and click on it
              */
+            List<WebElement> addressElements = driver.findElements(By.className("address-item"));
+            for (WebElement addressItem : addressElements) {
+                if (addressItem.getText().contains(addressToSelect)) {
+                    addressItem.click();
+                    return true;
+                }
+            }
             System.out.println("Unable to find the given address");
             return false;
         } catch (Exception e) {
@@ -64,9 +75,10 @@ public class Checkout {
      */
     public Boolean placeOrder() {
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
-            return false;
+            driver.findElement(By.xpath("//button[contains(text(),'PLACE ORDER')]")).click();
+            return true;
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());
@@ -79,8 +91,11 @@ public class Checkout {
      */
     public Boolean verifyInsufficientBalanceMessage() {
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 07: MILESTONE 6
-            return false;
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 07: MILESTONE 6
+            WebDriverWait wait = new WebDriverWait(driver, 5);
+            WebElement balanceMessage = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("notistack-snackbar")));
+            System.out.println(balanceMessage.getText());
+            return true;
         } catch (Exception e) {
             System.out.println("Exception while verifying insufficient balance message: " + e.getMessage());
             return false;

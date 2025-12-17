@@ -1,7 +1,7 @@
 package QKART_SANITY_LOGIN.Module1;
 
 import java.util.List;
-
+import java.util.stream.Collectors;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -23,9 +23,11 @@ public class SearchResult {
      */
     public String getTitleofResult() {
         String titleOfSearchResult = "";
-        // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
+        // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
         // Find the element containing the title (product name) of the search result and
         // assign the extract title text to titleOfSearchResult
+        WebElement titleElement = parentElement.findElement(By.xpath("./ancestor::div[contains(@class,'MuiCard-root')]//p[contains(@class,'MuiTypography-root')]"));
+        titleOfSearchResult = titleElement.getText();
         return titleOfSearchResult;
     }
 
@@ -35,8 +37,9 @@ public class SearchResult {
     public Boolean openSizechart() {
         try {
 
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             // Find the link of size chart in the parentElement and click on it
+            parentElement.findElement(By.xpath("./ancestor::div[contains(@class,'MuiCard-root')]//button[contains(@class,'MuiButton-text')]")).click();
             return true;
         } catch (Exception e) {
             System.out.println("Exception while opening Size chart: " + e.getMessage());
@@ -67,17 +70,20 @@ public class SearchResult {
      * Return Boolean based on if the size chart exists
      */
     public Boolean verifySizeChartExists() {
-        Boolean status = false;
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             /*
              * Check if the size chart element exists. If it exists, check if the text of
              * the element is "SIZE CHART". If the text "SIZE CHART" matches for the
              * element, set status = true , else set to false
              */
-            return status;
+            WebElement sizeChartElement = parentElement.findElement(By.xpath("./ancestor::div[contains(@class,'MuiCard-root')]//button[contains(@class,'MuiButton-text')]"));
+            if (sizeChartElement.getText().contains("SIZE CHART")) {
+                return true;
+            }
+            return false;
         } catch (Exception e) {
-            return status;
+            return false;
         }
     }
 
@@ -87,9 +93,9 @@ public class SearchResult {
      */
     public Boolean validateSizeChartContents(List<String> expectedTableHeaders, List<List<String>> expectedTableBody,
             WebDriver driver) {
-        Boolean status = true;
+        Boolean status = false;
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+            // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             /*
              * Locate the table element when the size chart modal is open
              * 
@@ -99,6 +105,14 @@ public class SearchResult {
              * Validate that the contents of expectedTableBody are present in the table body
              * in the same order
              */
+            Thread.sleep(3000);
+            WebElement table = driver.findElement(By.xpath("//table"));
+            List<WebElement> headers = table.findElements(By.xpath(".//tr//th"));
+            List<String> actualHeaders = headers.stream().map(WebElement::getText).collect(Collectors.toList());
+            List<WebElement> bodyElements = table.findElements(By.xpath(".//tr[td]"));
+            List<List<String>> actualBody = bodyElements.stream().map(row -> row.findElements(By.tagName("td")).stream().map(WebElement::getText).collect(Collectors.toList())).collect(Collectors.toList());
+            status = actualHeaders.equals(expectedTableHeaders) && actualBody.equals(expectedTableBody);
+            
             return status;
 
         } catch (Exception e) {
@@ -113,8 +127,9 @@ public class SearchResult {
     public Boolean verifyExistenceofSizeDropdown(WebDriver driver) {
         Boolean status = false;
         try {
-            // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+            // : CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
             // If the size dropdown exists and is displayed return true, else return false
+            status = parentElement.findElement(By.xpath("./ancestor::div[contains(@class,'MuiCard-root')]//select[contains(@class,'MuiNativeSelect-select')]")).isDisplayed();
             return status;
         } catch (Exception e) {
             return status;
