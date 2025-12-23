@@ -70,13 +70,19 @@ public class SearchResult {
      * Return Boolean based on if the size chart exists
      */
     public Boolean verifySizeChartExists() {
+<<<<<<< ours
         try {
             // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+=======
+        Boolean status = false;
+        try {
+>>>>>>> theirs
             /*
              * Check if the size chart element exists. If it exists, check if the text of
              * the element is "SIZE CHART". If the text "SIZE CHART" matches for the
              * element, set status = true , else set to false
              */
+<<<<<<< ours
             WebElement sizeChartElement = parentElement.findElement(By.xpath("./ancestor::div[contains(@class,'MuiCard-root')]//button[contains(@class,'MuiButton-text')]"));
             if (sizeChartElement.getText().contains("SIZE CHART")) {
                 return true;
@@ -84,6 +90,11 @@ public class SearchResult {
             return false;
         } catch (Exception e) {
             return false;
+=======
+            return status;
+        } catch (Exception e) {
+            return status;
+>>>>>>> theirs
         }
     }
 
@@ -93,9 +104,14 @@ public class SearchResult {
      */
     public Boolean validateSizeChartContents(List<String> expectedTableHeaders, List<List<String>> expectedTableBody,
             WebDriver driver) {
+<<<<<<< ours
         Boolean status = false;
         try {
             // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 04: MILESTONE 2
+=======
+        Boolean status = true;
+        try {
+>>>>>>> theirs
             /*
              * Locate the table element when the size chart modal is open
              * 
