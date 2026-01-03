@@ -13,9 +13,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Home {
     RemoteWebDriver driver;
     String url = "https://crio-qkart-frontend-qa.vercel.app";
+    private WebDriverWait wait;
 
     public Home(RemoteWebDriver driver) {
         this.driver = driver;
+        wait = new WebDriverWait(driver, 20);
     }
 
     public void navigateToHome() {
@@ -50,10 +52,11 @@ public class Home {
             // : CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Clear the contents of the search box and Enter the product name in the search
             // box
-            WebElement searchBox = driver.findElement(By.className("MuiOutlinedInput-input"));
+            WebElement searchBox = wait.until(ExpectedConditions.presenceOfElementLocated(By.className("MuiOutlinedInput-input")));
             searchBox.clear();
-            Thread.sleep(3000);
+            wait.until(ExpectedConditions.attributeToBe(searchBox, "value", ""));
             searchBox.sendKeys(product);
+            wait.until(ExpectedConditions.attributeToBe(searchBox, "value", product));
             Thread.sleep(3000);
 
             return true;
@@ -73,14 +76,12 @@ public class Home {
             // : CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Find all webelements corresponding to the card content section of each of
             // search results
-            Thread.sleep(3000);
-            searchResults = driver.findElements(By.className("MuiCardMedia-root"));
-            return searchResults;
+            //Thread.sleep(3000);
+            searchResults = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.className("MuiCardMedia-root")));
         } catch (Exception e) {
-            System.out.println("There were no search results: " + e.getMessage());
-            return searchResults;
-
+            System.out.println("There were no search results. ");
         }
+        return searchResults;
     }
 
     /*
@@ -93,7 +94,6 @@ public class Home {
             // Check the presence of "No products found" text in the web page. Assign status
             // = true if the element is *displayed* else set status = false
             status = driver.findElement(By.xpath("//h4[contains(text(),'No products found')]")).isDisplayed();
-            //status = driver.findElements(By.className("MuiCardMedia-root")).isEmpty();
             return status;
         } catch (Exception e) {
             return status;
@@ -114,7 +114,7 @@ public class Home {
              * 
              * Return true if these operations succeeds
              */
-            List<WebElement> titleElements = driver.findElements(By.className("MuiTypography-root"));
+            List<WebElement> titleElements = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.className("MuiTypography-root")));
             for (WebElement titleElement : titleElements)
             {
                 if (titleElement.getText().trim().equals(productName)) {

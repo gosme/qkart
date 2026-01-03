@@ -32,15 +32,11 @@ public class Checkout {
              * Click on the "Add new address" button, enter the addressString in the address
              * text box and click on the "ADD" button to save the address
              */
-<<<<<<< ours
             //Thread.sleep(3000);
             driver.findElement(By.id("add-new-btn")).click();
             driver.findElement(By.xpath("//textarea[contains(@placeholder,'Enter your complete address')]")).sendKeys(addresString);
             driver.findElement(By.xpath("//button[contains(text(),'Add')]")).click();
             return true;
-=======
-            return false;
->>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
             return false;
@@ -79,14 +75,10 @@ public class Checkout {
      */
     public Boolean placeOrder() {
         try {
-<<<<<<< ours
             // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
             driver.findElement(By.xpath("//button[contains(text(),'PLACE ORDER')]")).click();
             return true;
-=======
-            return false;
->>>>>>> theirs
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());
@@ -99,15 +91,11 @@ public class Checkout {
      */
     public Boolean verifyInsufficientBalanceMessage() {
         try {
-<<<<<<< ours
             // CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 07: MILESTONE 6
             WebDriverWait wait = new WebDriverWait(driver, 5);
             WebElement balanceMessage = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("notistack-snackbar")));
             System.out.println(balanceMessage.getText());
             return true;
-=======
-            return false;
->>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception while verifying insufficient balance message: " + e.getMessage());
             return false;
