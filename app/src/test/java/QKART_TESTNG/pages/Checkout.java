@@ -67,12 +67,15 @@ public class Checkout {
              * Iterate through all the address boxes to find the address box with matching
              * text, addressToSelect and click on it
              */
-            WebElement address = driver.findElementByXPath(
+            List<WebElement> address = driver.findElements(By.xpath(
                     String.format("//p[@class = 'MuiTypography-root MuiTypography-body1 css-yg30e6' and text()= '%s']",
-                            addressToSelect));
-            address.click();
-
-            return false;
+                            addressToSelect)));
+            if (!address.isEmpty()) {
+                address.get(0).click();
+                return true;
+            } else {
+                return false;
+            }
         } catch (Exception e) {
             System.out.println("Exception Occurred while selecting the given address: " + e.getMessage());
             return false;
@@ -100,9 +103,9 @@ public class Checkout {
      */
     public Boolean verifyInsufficientBalanceMessage() {
         try {
-            WebElement alertMessage = driver.findElement(By.id("notistack-snackbar"));
-            if (alertMessage.isDisplayed()) {
-                if (alertMessage.getText().equals("You do not have enough balance in your wallet for this purchase")) {
+            List<WebElement> alertMessage = driver.findElements(By.id("notistack-snackbar"));
+            if (!alertMessage.isEmpty() ) {
+                if (alertMessage.get(0).getText().contains("You do not have enough balance in your wallet for this purchase")) {
                     return true;
                 }
             }

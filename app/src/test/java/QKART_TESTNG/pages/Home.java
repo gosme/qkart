@@ -57,7 +57,7 @@ public class Home {
             Thread.sleep(3000);
             return true;
         } catch (Exception e) {
-            System.out.println("Error while searching for a product: " + e.getMessage());
+            // System.out.println("Error while searching for a product: " + e.getMessage());
             return false;
         }
     }
@@ -108,12 +108,12 @@ public class Home {
              */
             List<WebElement> gridContent = driver.findElementsByClassName("css-sycj1h");
             for (WebElement cell : gridContent) {
-                if (productName.contains(cell.findElement(By.className("css-yg30e6")).getText())) {
+                if (cell.findElement(By.className("css-yg30e6")).getText().contains(productName)) {
                     cell.findElement(By.tagName("button")).click();
 
                     WebDriverWait wait = new WebDriverWait(driver, 30);
                     wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(
-                            String.format("//*[@class='MuiBox-root css-1gjj37g']/div[1][text()='%s']", productName))));
+                            String.format("//*[contains(@class,'css-1gjj37g')]/div[contains(text(),'%s')]", productName))));
                     return true;
                 }
             }
@@ -155,8 +155,7 @@ public class Home {
 
             int currentQty;
             for (WebElement item : cartContents) {
-                if (productName.contains(
-                        item.findElement(By.xpath("//*[@class='MuiBox-root css-1gjj37g']/div[1]")).getText())) {
+                if (item.getText().contains(productName)) {
                     currentQty = Integer.valueOf(item.findElement(By.className("css-olyig7")).getText());
 
                     while (currentQty != quantity) {
