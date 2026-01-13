@@ -44,7 +44,7 @@ test.dependsOn gitConfig, runZalenium
 
 tasks.withType(Test) {
     useTestNG() {
-        useDefaultListeners = true
+        suites("src/test/resources/testng.xml")
     }
 
     afterSuite { desc, result ->
