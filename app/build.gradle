@@ -42,7 +42,7 @@ task runZalenium(type:Exec) {
 run.dependsOn gitConfig, runZalenium
 test.dependsOn gitConfig, runZalenium
 
-test {
+tasks.withType(Test) {
     useTestNG() {
         useDefaultListeners = true
     }
