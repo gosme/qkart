@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="QKartSuite">
     <!-- Suite-level parameters -->
     <parameter name="TC1_Username" value="testUser"/>
@@ -14,7 +16,7 @@
             </run>
         </groups>
         <classes>
-            <class name="QKART_TESTNG.QKART_Tests"/>
+            <class name="QKART_Tests"/>
         </classes>
     </test> 
     <!-- Run regression tests with overridden parameters --> 
@@ -27,7 +29,7 @@
             </run>
         </groups>
         <classes>
-            <class name="QKART_TESTNG.QKART_Tests"/>
+            <class name="QKART_Tests"/>
         </classes>
     </test>
 </suite>

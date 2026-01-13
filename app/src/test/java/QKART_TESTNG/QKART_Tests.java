@@ -35,7 +35,7 @@ import org.testng.asserts.SoftAssert;
 
 public class QKART_Tests {
 
-    static RemoteWebDriver driver;
+    public static RemoteWebDriver driver;
     public static String lastGeneratedUserName;
     public static WebDriverWait wait;
 
