@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="11" total="22" passed="11" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-01-20T04:44:12 IST" name="QKartSuite" finished-at="2026-01-20T04:49:32 IST" duration-ms="319801">
+    <groups>
+      <group name="regression">
+        <method signature="QKART_Tests.TestCase04()[pri:4, instance:QKART_TESTNG.QKART_Tests@2d29d456]" name="TestCase04" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase06(java.lang.String,java.lang.String)[pri:6, instance:QKART_TESTNG.QKART_Tests@2d29d456]" name="TestCase06" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase08()[pri:8, instance:QKART_TESTNG.QKART_Tests@2d29d456]" name="TestCase08" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase09()[pri:9, instance:QKART_TESTNG.QKART_Tests@2d29d456]" name="TestCase09" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase10()[pri:10, instance:QKART_TESTNG.QKART_Tests@2d29d456]" name="TestCase10" class="QKART_TESTNG.QKART_Tests"/>
+      </group> <!-- regression -->
+      <group name="sanity">
+        <method signature="QKART_Tests.TestCase01(java.lang.String,java.lang.String)[pri:1, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase01" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase02()[pri:2, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase02" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase03()[pri:3, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase03" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase05(java.lang.String,java.lang.String,java.lang.String)[pri:5, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase05" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase07(java.lang.String,java.lang.Integer)[pri:7, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase07" class="QKART_TESTNG.QKART_Tests"/>
+        <method signature="QKART_Tests.TestCase11()[pri:11, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" name="TestCase11" class="QKART_TESTNG.QKART_Tests"/>
+      </group> <!-- sanity -->
+    </groups>
+    <test started-at="2026-01-20T04:44:12 IST" name="SanityTests" finished-at="2026-01-20T04:48:26 IST" duration-ms="254111">
+      <class name="QKART_TESTNG.QKART_Tests">
+        <test-method signature="TestCase01(java.lang.String,java.lang.String)[pri:1, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:44:12 IST" name="TestCase01" description="Verify registration happens correctly" finished-at="2026-01-20T04:44:20 IST" duration-ms="7680" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[aarya2]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[abc@123]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase01 -->
+        <test-method signature="TestCase02()[pri:2, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:44:21 IST" name="TestCase02" description="Verify re-registering an already registered user fails" finished-at="2026-01-20T04:44:55 IST" duration-ms="34129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase02 -->
+        <test-method signature="TestCase03()[pri:3, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:44:56 IST" name="TestCase03" description="Verify the functionality of search text box" finished-at="2026-01-20T04:45:31 IST" duration-ms="35605" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase03 -->
+        <test-method signature="TestCase05(java.lang.String,java.lang.String,java.lang.String)[pri:5, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:45:32 IST" name="TestCase05" description="Verify that a new user can add multiple products in to the cart and Checkout" finished-at="2026-01-20T04:45:52 IST" duration-ms="19956" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[YONEX Smash Badminton Racquet]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Tan Leatherette Weekender Duffle]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Addr line 1 addr Line 2 addr line 3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase05 -->
+        <test-method signature="TestCase07(java.lang.String,java.lang.Integer)[pri:7, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:45:52 IST" name="TestCase07" description="Verify that insufficient balance error is thrown when the wallet balance is not enough" finished-at="2026-01-20T04:48:10 IST" duration-ms="137940" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Stylecon 9 Seater RHS Sofa Set]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[60]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase07 -->
+        <test-method signature="TestCase11()[pri:11, instance:QKART_TESTNG.QKART_Tests@6a98f58c]" started-at="2026-01-20T04:48:11 IST" name="TestCase11" description="Ensure that the Advertisement Links on the QKART page are clickable" finished-at="2026-01-20T04:48:26 IST" duration-ms="15484" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase11 -->
+      </class> <!-- QKART_TESTNG.QKART_Tests -->
+    </test> <!-- SanityTests -->
+    <test started-at="2026-01-20T04:48:26 IST" name="RegressionTests" finished-at="2026-01-20T04:49:32 IST" duration-ms="65580">
+      <class name="QKART_TESTNG.QKART_Tests">
+        <test-method is-config="true" signature="createDriver()[pri:0, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:44:09 IST" name="createDriver" finished-at="2026-01-20T04:44:12 IST" duration-ms="3059" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDriver -->
+        <test-method signature="TestCase04()[pri:4, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:48:26 IST" name="TestCase04" description="Verify the existence of size chart for certain items and validate contents of size chart" finished-at="2026-01-20T04:48:45 IST" duration-ms="18611" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase04 -->
+        <test-method signature="TestCase06(java.lang.String,java.lang.String)[pri:6, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:48:45 IST" name="TestCase06" description="Verify that the contents of the cart can be edited" finished-at="2026-01-20T04:49:12 IST" duration-ms="26835" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Xtend Smart Watch]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Yarine Floor Lamp]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase06 -->
+        <test-method signature="TestCase08()[pri:8, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:49:13 IST" name="TestCase08" description="Verify that a product added to a cart is available when a new tab is added" finished-at="2026-01-20T04:49:25 IST" duration-ms="11684" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase08 -->
+        <test-method signature="TestCase09()[pri:9, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:49:25 IST" name="TestCase09" description="Verify that privacy policy and about us links are working fine" finished-at="2026-01-20T04:49:29 IST" duration-ms="3681" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase09 -->
+        <test-method signature="TestCase10()[pri:10, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:49:29 IST" name="TestCase10" description="Verify that the contact us dialog works fine" finished-at="2026-01-20T04:49:32 IST" duration-ms="2678" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase10 -->
+        <test-method is-config="true" signature="quitDriver()[pri:0, instance:QKART_TESTNG.QKART_Tests@2d29d456]" started-at="2026-01-20T04:49:32 IST" name="quitDriver" finished-at="2026-01-20T04:49:32 IST" duration-ms="119" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- quitDriver -->
+      </class> <!-- QKART_TESTNG.QKART_Tests -->
+    </test> <!-- RegressionTests -->
+  </suite> <!-- QKartSuite -->
+</testng-results>

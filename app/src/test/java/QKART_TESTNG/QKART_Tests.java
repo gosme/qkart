@@ -39,7 +39,7 @@ public class QKART_Tests {
     public static String lastGeneratedUserName;
     public static WebDriverWait wait;
 
-    @BeforeSuite
+    @BeforeSuite(alwaysRun = true)
     public static void createDriver() throws MalformedURLException {
         // Launch Browser using Zalenium
         final DesiredCapabilities capabilities = new DesiredCapabilities();
@@ -52,7 +52,7 @@ public class QKART_Tests {
     /*
     * Testcase01: Verify a new user can successfully register
     */
-        @Test(groups = {"sanity"})
+        @Test(priority = 1, groups = {"sanity"}, description = "Verify registration happens correctly")
         @Parameters({"TC1_Username", "TC1_Password"})
         public void TestCase01(@Optional("testUser")String TC1_Username, @Optional("abc@123")String TC1_Password) throws InterruptedException {
         Boolean status;
@@ -81,7 +81,7 @@ public class QKART_Tests {
     /*
     * Testcase02: Verify that an existing user is not allowed to re-register on QKart
     */
-    @Test(groups = {"sanity"})
+    @Test(priority = 2, groups = {"sanity"}, description = "Verify re-registering an already registered user fails")
     public void TestCase02() throws InterruptedException {
         Boolean status;
         
@@ -102,7 +102,7 @@ public class QKART_Tests {
         assertTrue(!status,"Registered using the previously registered user's credentials");
     }
 
-    @Test(groups = {"sanity"})
+    @Test(priority = 3, groups = {"sanity"}, description = "Verify the functionality of search text box")
     public void TestCase03() throws InterruptedException {
         Boolean status;
 
@@ -139,7 +139,7 @@ public class QKART_Tests {
         assertTrue(homePage.isNoResultFound());
     }
 
-    @Test(groups = {"regression"})
+    @Test(priority = 4, groups = {"regression"}, description = "Verify the existence of size chart for certain items and validate contents of size chart")
     public void TestCase04() throws InterruptedException {
         Boolean status;
 
@@ -179,7 +179,7 @@ public class QKART_Tests {
         }
     }
 
-    @Test(groups = {"sanity"})
+    @Test(priority = 5, groups = {"sanity"}, description = "Verify that a new user can add multiple products in to the cart and Checkout")
     @Parameters({"TC5_ProductNameToSearchFor", "TC5_ProductNameToSearchFor2", "TC5_AddressDetails"})
     public void TestCase05(String TC5_ProductNameToSearchFor, String TC5_ProductNameToSearchFor2, String TC5_AddressDetails) throws InterruptedException {
         Boolean status;
@@ -235,7 +235,7 @@ public class QKART_Tests {
         homePage.PerformLogout();
     }
 
-    @Test(groups = {"regression"})
+    @Test(priority = 6, groups = {"regression"}, description = "Verify that the contents of the cart can be edited")
     @Parameters({"TC6_ProductNameToSearch1", "TC6_ProductNameToSearch2"})
     public void TestCase06(String TC6_ProductNameToSearch1, String TC6_ProductNameToSearch2) throws InterruptedException {
         Boolean status;
@@ -287,7 +287,7 @@ public class QKART_Tests {
         softAssert.assertAll();
     }
 
-    @Test(groups = {"sanity"})
+    @Test(priority = 7, groups = {"sanity"}, description = "Verify that insufficient balance error is thrown when the wallet balance is not enough")
     @Parameters({"TC7_ProductName", "TC7_Qty"})
     public void TestCase07(String TC7_ProductName, Integer TC7_Qty) throws InterruptedException {
         Boolean status;
@@ -323,7 +323,7 @@ public class QKART_Tests {
         softAssert.assertAll();
     }
 
-    @Test(groups = {"regression"})
+    @Test(priority = 8, groups = {"regression"}, description = "Verify that a product added to a cart is available when a new tab is added")
     public void TestCase08() throws InterruptedException {
         Boolean status;
         SoftAssert softAssert = new SoftAssert();
@@ -354,7 +354,7 @@ public class QKART_Tests {
         assertTrue(homePage.verifyCartContents(expectedCartContents),"Test Case Failure. Products added to cart in one tab are not reflected in a new tab.");
     }
 
-    @Test(groups = {"regression"})
+    @Test(priority = 9, groups = {"regression"}, description = "Verify that privacy policy and about us links are working fine")
     public void TestCase09() throws InterruptedException {
         Boolean status;
         SoftAssert softAssert = new SoftAssert();
@@ -444,7 +444,7 @@ public class QKART_Tests {
         softAssert.assertAll();
     }
 
-    @Test(groups = {"regression"})
+    @Test(priority = 10, groups = {"regression"}, description = "Verify that the contact us dialog works fine")
     public void TestCase10() throws InterruptedException {
         Boolean status;
         List<WebElement> formInputs;
@@ -472,7 +472,7 @@ public class QKART_Tests {
         softAssert.assertAll();
     }
 
-    @Test(groups = {"sanity"})
+    @Test(priority = 11, groups = {"sanity"}, description = "Ensure that the Advertisement Links on the QKART page are clickable")
     public void TestCase11() throws InterruptedException {
         boolean status;
         SoftAssert softAssert = new SoftAssert();
@@ -531,7 +531,7 @@ public class QKART_Tests {
         softAssert.assertAll();
     }
 
-    @AfterSuite
+    @AfterSuite(alwaysRun = true)
     public static void quitDriver() {
         System.out.println("quit()");
         driver.quit();
